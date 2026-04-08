@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCAN — Counselling & Therapy in Abu Dhabi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:     #FAF6F0;
+    --beige:     #F0E8DC;
+    --sand:      #E0CEB8;
+    --terra:     #C17A5A;
+    --terra-dk:  #A05C3E;
+    --terra-lt:  #E8A882;
+    --warm-br:   #7A4A2E;
+    --sage:      #8A9E8C;
+    --sage-lt:   #C8D8C8;
+    --charcoal:  #2C2420;
+    --brown-mid: #6B4A38;
+    --text-body: #4A3728;
+    --text-muted:#8C7060;
+    --white:     #FFFFFF;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+    font-weight: 400;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(193,122,90,0.12);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(122,74,46,0.08); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--terra-dk);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--sage); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terra); }
+
+  .nav-cta {
+    background: var(--terra);
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--terra-dk) !important; }
+
+  .nav-toggle {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .nav-toggle span {
+    display: block; width: 24px; height: 2px;
+    background: var(--terra-dk);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-bg-circle.c1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(224,206,184,0.5) 0%, transparent 70%);
+    top: -100px; right: -80px;
+  }
+  .hero-bg-circle.c2 {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(200,216,200,0.35) 0%, transparent 70%);
+    bottom: 40px; left: -60px;
+  }
+  .hero-bg-circle.c3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(193,122,90,0.12) 0%, transparent 70%);
+    top: 40%; right: 20%;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative; z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(193,122,90,0.1);
+    border: 1px solid rgba(193,122,90,0.2);
+    color: var(--terra-dk);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--terra);
+    border-radius: 50%;
+  }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.25s forwards;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--terra);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--terra-dk); transform: translateY(-1px); }
+  .btn-primary svg { width: 16px; height: 16px; }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--terra-dk);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(193,122,90,0.4);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--terra); background: rgba(193,122,90,0.05); }
+
+  .hero-visual {
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s 0.4s forwards;
+  }
+
+  .hero-img-wrap {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--beige);
+  }
+
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, var(--beige) 0%, var(--sand) 60%, rgba(193,122,90,0.2) 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+  }
+
+  .placeholder-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(193,122,90,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .placeholder-icon svg { width: 36px; height: 36px; stroke: var(--terra); fill: none; stroke-width: 1.5; }
+  .placeholder-label { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -16px; left: -20px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 8px 32px rgba(122,74,46,0.12);
+    display: flex; align-items: center; gap: 12px;
+    min-width: 200px;
+  }
+  .badge-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .badge-dot svg { width: 20px; height: 20px; stroke: var(--terra-dk); fill: none; stroke-width: 1.5; }
+  .badge-text-wrap { display: flex; flex-direction: column; }
+  .badge-num { font-size: 1.1rem; font-weight: 500; color: var(--charcoal); }
+  .badge-label { font-size: 0.75rem; color: var(--text-muted); }
+
+  .hero-badge2 {
+    position: absolute;
+    top: 24px; right: -20px;
+    background: var(--terra);
+    border-radius: 14px;
+    padding: 0.85rem 1.1rem;
+    box-shadow: 0 8px 24px rgba(193,122,90,0.3);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .badge2-label { font-size: 0.7rem; color: rgba(255,255,255,0.75); }
+  .badge2-val { font-size: 0.9rem; font-weight: 500; color: var(--white); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 96px 5%; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .section-h2 em { font-style: italic; color: var(--terra); }
+
+  .section-lead {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 540px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-wrap {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--beige);
+  }
+
+  .about-img-deco {
+    position: absolute;
+    width: 180px; height: 180px;
+    background: var(--beige);
+    border-radius: 50%;
+    bottom: -30px; right: -30px;
+    z-index: -1;
+  }
+  .about-img-deco2 {
+    position: absolute;
+    width: 80px; height: 80px;
+    background: rgba(193,122,90,0.15);
+    border-radius: 50%;
+    top: 30px; left: -20px;
+    z-index: -1;
+  }
+
+  .about-content { max-width: 520px; }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .value-card {
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    border: 1px solid rgba(193,122,90,0.1);
+  }
+  .value-icon {
+    width: 40px; height: 40px;
+    background: rgba(193,122,90,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+  .value-icon svg { width: 20px; height: 20px; stroke: var(--terra); fill: none; stroke-width: 1.5; }
+  .value-title { font-size: 0.9rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.3rem; }
+  .value-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+  .about-quote {
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--terra);
+    background: var(--cream);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+  .about-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--brown-mid);
+    line-height: 1.7;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--cream); }
+
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(193,122,90,0.08);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--terra);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(122,74,46,0.1);
+    border-color: rgba(193,122,90,0.2);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon-wrap {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    background: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .service-icon-wrap svg { width: 28px; height: 28px; stroke: var(--terra-dk); fill: none; stroke-width: 1.5; }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-detail {
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .service-detail-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; color: var(--text-muted);
+  }
+  .service-detail-item svg { width: 14px; height: 14px; stroke: var(--sage); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--terra);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 10px; }
+  .service-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* ── BOOKING ── */
+  #booking { background: var(--beige); }
+
+  .booking-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .booking-info { position: sticky; top: 100px; }
+
+  .booking-steps {
+    margin-top: 2.5rem;
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  .booking-step {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--terra);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .step-text h4 { font-size: 0.9rem; font-weight: 500; color: var(--charcoal); margin-bottom: 3px; }
+  .step-text p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+  .booking-note {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    background: rgba(193,122,90,0.08);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(193,122,90,0.15);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .booking-note strong { color: var(--terra-dk); }
+
+  /* Booking form */
+  .booking-form-wrap {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(122,74,46,0.08);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .form-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+  .form-group { margin-bottom: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--brown-mid);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1.5px solid rgba(193,122,90,0.2);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-body);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--terra);
+    background: var(--white);
+  }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 0.6; }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--terra);
+    pointer-events: none;
+  }
+
+  .calendar-widget {
+    background: var(--cream);
+    border: 1.5px solid rgba(193,122,90,0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .cal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .cal-header h4 {
+    font-size: 0.9rem; font-weight: 500; color: var(--charcoal);
+  }
+  .cal-nav {
+    display: flex; gap: 4px;
+  }
+  .cal-nav button {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--white); border: 1px solid rgba(193,122,90,0.2);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--terra-dk); transition: background 0.15s;
+  }
+  .cal-nav button:hover { background: var(--beige); }
+  .cal-nav button svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+  .cal-days-header {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    text-align: center; margin-bottom: 0.5rem;
+  }
+  .cal-days-header span { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; padding: 4px 0; }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    color: var(--text-body);
+    transition: background 0.15s, color 0.15s;
+  }
+  .cal-day:hover:not(.disabled):not(.empty) { background: rgba(193,122,90,0.12); }
+  .cal-day.today { font-weight: 500; color: var(--terra-dk); }
+  .cal-day.selected { background: var(--terra); color: var(--white); font-weight: 500; }
+  .cal-day.disabled { color: rgba(139,112,96,0.3); cursor: not-allowed; }
+  .cal-day.empty { cursor: default; }
+
+  .time-slots {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .time-slot {
+    padding: 0.55rem 0;
+    text-align: center;
+    background: var(--cream);
+    border: 1.5px solid rgba(193,122,90,0.2);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .time-slot:hover { border-color: var(--terra); color: var(--terra-dk); background: rgba(193,122,90,0.05); }
+  .time-slot.selected { background: var(--terra); border-color: var(--terra); color: var(--white); }
+  .time-slot.unavailable { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+  .form-divider {
+    height: 1px;
+    background: rgba(193,122,90,0.12);
+    margin: 1.5rem 0;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--terra);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .form-submit:hover { background: var(--terra-dk); transform: translateY(-1px); }
+  .form-submit svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .form-consent {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+
+  /* success message */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+  }
+  .success-msg.show { display: block; }
+  .success-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(138,158,140,0.15);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+  }
+  .success-icon svg { width: 28px; height: 28px; stroke: var(--sage); fill: none; stroke-width: 2; }
+  .success-msg h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--charcoal); margin-bottom: 0.5rem;
+  }
+  .success-msg p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(250,246,240,0.7);
+    padding: 3rem 5%;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; }
+  .footer-col h5 {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terra-lt);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul li a, .footer-col ul li {
+    font-size: 0.85rem;
+    color: rgba(250,246,240,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--terra-lt); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: rgba(250,246,240,0.35);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { order: -1; max-width: 420px; margin: 0 auto; }
+    .hero-badge { display: none; }
+    .hero-badge2 { display: none; }
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-visual { max-width: 400px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .booking-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .booking-info { position: static; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    .about-values { grid-template-columns: 1fr; }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 64px 5%; }
+    .form-row { grid-template-columns: 1fr; }
+    .time-slots { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Mobile nav */
+  .mobile-nav {
+    display: none;
+    position: fixed; top: 70px; left: 0; right: 0; z-index: 99;
+    background: var(--cream);
+    padding: 1rem 5%;
+    border-bottom: 1px solid rgba(193,122,90,0.12);
+    flex-direction: column; gap: 0.75rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-size: 1rem;
+    color: var(--text-body);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(193,122,90,0.08);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#home" class="nav-logo">OCAN<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking" class="nav-cta">Book a session</a></li>
+  </ul>
+  <div class="nav-toggle" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#booking" onclick="closeMobileNav()">Book a session</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-bg-circle c3"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Counselling &amp; Therapy · Abu Dhabi</div>
+      <h1 class="hero-h1">
+        A space to heal,<br>
+        grow, and <em>thrive</em>
+      </h1>
+      <p class="hero-sub">
+        Professional counselling for individuals, couples and families. 
+        Available in-person in Abu Dhabi and online — wherever you are on your journey.
+      </p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">
+          Book a session
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#services" class="btn-secondary">Explore services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <div class="hero-img-placeholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/></svg>
+          </div>
+          <span class="placeholder-label">Counsellor photo</span>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-dot">
+          <svg viewBox="0 0 24 24"><path d="M12 21.6C12 21.6 3 14 3 8.5a9 9 0 0 1 18 0C21 14 12 21.6 12 21.6z"/></svg>
+        </div>
+        <div class="badge-text-wrap">
+          <span class="badge-num">In-person &amp; Online</span>
+          <span class="badge-label">Abu Dhabi · UAE</span>
+        </div>
+      </div>
+      <div class="hero-badge2">
+        <span class="badge2-label">Sessions available</span>
+        <span class="badge2-val">Mon – Fri · 9am–5pm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <div class="hero-img-placeholder" style="aspect-ratio:3/4">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/></svg>
+          </div>
+          <span class="placeholder-label">Professional photo</span>
+        </div>
+      </div>
+      <div class="about-img-deco"></div>
+      <div class="about-img-deco2"></div>
+    </div>
+    <div class="about-content reveal">
+      <span class="section-tag">About OCAN</span>
+      <h2 class="section-h2">Therapy rooted in <em>compassion</em></h2>
+      <p class="section-lead">
+        At OCAN, we believe that everyone deserves a safe, non-judgmental space to explore their thoughts, feelings, and experiences. Our approach is warm, person-centred, and tailored to your unique needs.
+      </p>
+      <div class="about-quote">
+        <p>"My goal is to walk alongside you — not ahead of you — as you find your own way forward."</p>
+      </div>
+      <div class="about-values">
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21.6C12 21.6 3 14 3 8.5a9 9 0 0 1 18 0C21 14 12 21.6 12 21.6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="value-title">Compassionate</div>
+          <div class="value-desc">Every session is held with warmth, empathy and genuine care.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="value-title">Evidence-based</div>
+          <div class="value-desc">Grounded in proven therapeutic approaches tailored to you.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="value-title">Confidential</div>
+          <div class="value-desc">Your privacy and trust are protected at all times.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="value-title">Flexible</div>
+          <div class="value-desc">In-person in Abu Dhabi or online — your choice.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <div>
+        <span class="section-tag">What we offer</span>
+        <h2 class="section-h2">Services designed<br>for <em>you</em></h2>
+      </div>
+      <p class="section-lead" style="max-width:340px">
+        Whether you're navigating personal challenges or working through relationship difficulties, we're here to help.
+      </p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="service-title">Individual Therapy</h3>
+        <p class="service-desc">
+          One-to-one sessions focused on your personal wellbeing — whether you're managing anxiety, stress, grief, or simply seeking greater clarity and purpose.
+        </p>
+        <div class="service-detail">
+          <div class="service-detail-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
+            50-minute sessions
+          </div>
+          <div class="service-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            In-person or online
+          </div>
+        </div>
+        <a href="#booking" class="service-link">
+          Book now
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="service-title">Couples Therapy</h3>
+        <p class="service-desc">
+          Strengthen your relationship by improving communication, rebuilding trust, and working through conflict together in a neutral and supportive environment.
+        </p>
+        <div class="service-detail">
+          <div class="service-detail-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
+            75-minute sessions
+          </div>
+          <div class="service-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            In-person or online
+          </div>
+        </div>
+        <a href="#booking" class="service-link">
+          Book now
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="service-title">Family Counselling</h3>
+        <p class="service-desc">
+          Navigate family dynamics, parenting challenges, and generational patterns with guided sessions that bring your family closer and foster understanding.
+        </p>
+        <div class="service-detail">
+          <div class="service-detail-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
+            75-minute sessions
+          </div>
+          <div class="service-detail-item">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            In-person preferred
+          </div>
+        </div>
+        <a href="#booking" class="service-link">
+          Book now
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-info reveal">
+      <span class="section-tag">Book a session</span>
+      <h2 class="section-h2">Ready to take the <em>first step?</em></h2>
+      <p class="section-lead">
+        Choose a service, pick a date and time that works for you, and we'll confirm your session by email within a few hours.
+      </p>
+      <div class="booking-steps">
+        <div class="booking-step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Choose your service</h4>
+            <p>Select the type of session that best fits your needs.</p>
+          </div>
+        </div>
+        <div class="booking-step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>Pick a date &amp; time</h4>
+            <p>Available Monday to Friday, 9am – 5pm.</p>
+          </div>
+        </div>
+        <div class="booking-step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Confirm your details</h4>
+            <p>Enter your contact information and submit.</p>
+          </div>
+        </div>
+        <div class="booking-step">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <h4>Check your email</h4>
+            <p>You'll receive a confirmation and intake form by email.</p>
+          </div>
+        </div>
+      </div>
+      <div class="booking-note">
+        <strong>Please note:</strong> Bookings require at least 48 hours' notice and can be made up to 1 month in advance. To reschedule or cancel, please contact us at least 48 hours before your session.
+      </div>
+    </div>
+
+    <div class="booking-form-wrap reveal">
+      <div id="booking-form-inner">
+        <h3 class="form-title">Book your session</h3>
+        <p class="form-sub">All fields are required unless marked optional.</p>
+
+        <div class="form-group">
+          <label>Service type</label>
+          <div class="select-wrap">
+            <select id="service-select">
+              <option value="" disabled selected>Select a service...</option>
+              <option value="individual">Individual Therapy — 50 min</option>
+              <option value="couples">Couples Therapy — 75 min</option>
+              <option value="family">Family Counselling — 75 min</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Session format</label>
+          <div class="select-wrap">
+            <select id="format-select">
+              <option value="" disabled selected>Select format...</option>
+              <option value="inperson">In-person — Abu Dhabi</option>
+              <option value="online">Online — Video call</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select a date</label>
+          <div class="calendar-widget">
+            <div class="cal-header">
+              <h4 id="cal-month-label">Loading...</h4>
+              <div class="cal-nav">
+                <button onclick="changeMonth(-1)" aria-label="Previous month">
+                  <svg viewBox="0 0 12 12"><path d="M8 2L4 6l4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button onclick="changeMonth(1)" aria-label="Next month">
+                  <svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cal-days-header">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+          <input type="hidden" id="selected-date">
+        </div>
+
+        <div class="form-group">
+          <label>Select a time</label>
+          <div class="time-slots" id="time-slots">
+            <div class="time-slot" onclick="selectTime(this)">9:00 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">10:00 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">11:00 AM</div>
+            <div class="time-slot unavailable">12:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">1:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">2:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">3:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">4:00 PM</div>
+          </div>
+          <input type="hidden" id="selected-time">
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" id="fname" placeholder="Your first name">
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" id="lname" placeholder="Your last name">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" id="phone" placeholder="+971 50 000 0000">
+        </div>
+
+        <div class="form-group">
+          <label>Anything you'd like us to know? <span style="font-weight:300;color:var(--text-muted)">(optional)</span></label>
+          <textarea id="notes" placeholder="A brief note about what brings you here..."></textarea>
+        </div>
+
+        <button class="form-submit" onclick="submitBooking()">
+          Confirm booking
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form-consent">By booking, you agree to our confidentiality policy. Your information is kept strictly private.</p>
+      </div>
+
+      <div class="success-msg" id="success-msg">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Booking request sent!</h3>
+        <p id="success-detail">Thank you. We'll send a confirmation to your email within a few hours, along with a short intake form to complete before your session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">OCAN.</div>
+      <p>Professional counselling and therapy for individuals, couples and families. In-person in Abu Dhabi and online.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Individual Therapy</a></li>
+        <li><a href="#services">Couples Therapy</a></li>
+        <li><a href="#services">Family Counselling</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li>Abu Dhabi, UAE</li>
+        <li>hello@ocan.ae</li>
+        <li>+971 00 000 0000</li>
+        <li><a href="#booking">Book a session</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 OCAN Counselling. All rights reserved.</span>
+    <span>Confidentiality &amp; Privacy Policy</span>
+  </div>
+</footer>
+
+<script>
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── MOBILE NAV ──
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── CALENDAR ──
+let currentDate = new Date();
+let selectedDateVal = null;
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function renderCalendar() {
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  document.getElementById('cal-month-label').textContent = `${months[month]} ${year}`;
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  const minDate = new Date(today);
+  minDate.setDate(minDate.getDate() + 2); // 48hr notice
+  const maxDate = new Date(today);
+  maxDate.setMonth(maxDate.getMonth() + 1); // 1 month ahead
+
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const el = document.createElement('div');
+    const thisDate = new Date(year, month, d);
+    const dayOfWeek = thisDate.getDay();
+    const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+    const isTooSoon = thisDate < minDate;
+    const isTooFar  = thisDate > maxDate;
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+    el.className = 'cal-day';
+    el.textContent = d;
+
+    if (isWeekend || isTooSoon || isTooFar) {
+      el.classList.add('disabled');
+    } else {
+      if (dateStr === selectedDateVal) el.classList.add('selected');
+      el.onclick = () => selectDate(dateStr, el);
+    }
+
+    const isToday = (thisDate.toDateString() === new Date().toDateString());
+    if (isToday && !isWeekend) el.classList.add('today');
+
+    grid.appendChild(el);
+  }
+}
+
+function selectDate(dateStr, el) {
+  selectedDateVal = dateStr;
+  document.getElementById('selected-date').value = dateStr;
+  document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function changeMonth(dir) {
+  currentDate.setMonth(currentDate.getMonth() + dir);
+  const today = new Date();
+  const min = new Date(today.getFullYear(), today.getMonth(), 1);
+  const max = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  if (currentDate < min) currentDate = new Date(min);
+  if (currentDate > max) currentDate = new Date(max);
+  renderCalendar();
+}
+
+renderCalendar();
+
+// ── TIME SLOTS ──
+function selectTime(el) {
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('selected-time').value = el.textContent.trim();
+}
+
+// ── FORM SUBMIT ──
+function submitBooking() {
+  const service  = document.getElementById('service-select').value;
+  const format   = document.getElementById('format-select').value;
+  const date     = document.getElementById('selected-date').value;
+  const time     = document.getElementById('selected-time').value;
+  const fname    = document.getElementById('fname').value.trim();
+  const lname    = document.getElementById('lname').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const phone    = document.getElementById('phone').value.trim();
+
+  if (!service || !format || !date || !time || !fname || !lname || !email || !phone) {
+    alert('Please complete all required fields, including selecting a date and time.');
+    return;
+  }
+
+  const serviceLabels = {
+    individual: 'Individual Therapy',
+    couples: 'Couples Therapy',
+    family: 'Family Counselling'
+  };
+
+  const d = new Date(date + 'T00:00:00');
+  const dateFormatted = d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+  document.getElementById('success-detail').textContent =
+    `Thank you, ${fname}. Your ${serviceLabels[service]} session on ${dateFormatted} at ${time} has been requested. We'll send a confirmation to ${email} shortly, along with a short intake form to complete before your session.`;
+
+  document.getElementById('booking-form-inner').style.display = 'none';
+  document.getElementById('success-msg').classList.add('show');
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
